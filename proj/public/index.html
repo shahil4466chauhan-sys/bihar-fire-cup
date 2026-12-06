@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bihar Fire Cup – Free Fire Squad Tournament</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#15171f;--surf:#1f222d;--line:#343846;--text:#f3eee6;--mute:#a9adbb;--fire:#ff6a1a;--sun:#ffc93c;--on-fire:#15171f;--ok:#6fdc8c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f1e8;--surf:#fffaf1;--line:#ddd3c2;--text:#231f1a;--mute:#6b645a;--fire:#d9480f;--sun:#b45309;--on-fire:#fffaf1;--ok:#17803d;color-scheme:light}}
+:root[data-theme="dark"]{--bg:#15171f;--surf:#1f222d;--line:#343846;--text:#f3eee6;--mute:#a9adbb;--fire:#ff6a1a;--sun:#ffc93c;--on-fire:#15171f;--ok:#6fdc8c;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:12px;flex-wrap:wrap}
+nav b{font:1.4rem Anton,Impact,sans-serif}
+nav a{text-decoration:none;color:var(--mute);margin-left:16px;font-weight:500}
+nav a:hover,nav a:focus-visible{color:var(--fire)}
+.hero{padding:40px 0 56px;border-bottom:2px solid var(--fire)}
+.hero h1{font-size:clamp(3.2rem,13vw,7.5rem);max-width:10ch}
+.hero h1 span{color:var(--fire)}
+.hero p{max-width:46ch;color:var(--mute);margin:18px 0 28px;font-size:1.1rem}
+.cd{display:flex;gap:10px;margin-bottom:28px;flex-wrap:wrap}
+.cd div{background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:10px 16px;min-width:76px;text-align:center}
+.cd b{display:block;font:2.2rem/1 Anton,Impact,sans-serif;color:var(--sun)}
+.cd small{color:var(--mute)}
+.btn{display:inline-block;background:var(--fire);color:var(--on-fire);font:700 1.05rem Barlow,sans-serif;padding:14px 28px;border:0;border-radius:4px;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.1)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;border:1px solid var(--line)}
+.facts div{padding:18px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.facts small{color:var(--mute);display:block}
+.facts strong{font-size:1.25rem}
+.prize{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.prize div{background:var(--surf);border-left:6px solid var(--fire);padding:18px 20px}
+.prize div:first-child{border-left-color:var(--sun);grid-column:1/-1}
+.prize b{font:2.6rem/1.1 Anton,Impact,sans-serif;color:var(--sun);display:block}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:420px}
+td,th{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:500}
+ol.rules{padding-left:22px;max-width:62ch;margin:0}
+ol.rules li{margin-bottom:10px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:640px}
+.form label{display:flex;flex-direction:column;gap:6px;font-weight:500}
+.form .full{grid-column:1/-1}
+input{font:inherit;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--surf);color:var(--text)}
+input[aria-invalid="true"]{border-color:#e5484d}
+#msg{margin-top:20px;padding:18px;border:1px solid var(--ok);border-radius:6px;max-width:640px}
+#msg[hidden]{display:none}
+#err{color:#e5484d;grid-column:1/-1;min-height:1.4em;margin:0}
+footer{padding:32px 0;color:var(--mute);font-size:.95rem}
+@media(max-width:560px){.form{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+select{font:inherit;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--surf);color:var(--text)}
+#admin a{color:var(--sun)}
+.pay{border:1px solid var(--fire);border-radius:4px;padding:16px 20px;max-width:640px;margin-bottom:22px;background:var(--surf)}
+.pay p{margin:12px 0}
+.slotcard{border:2px solid var(--sun);border-radius:4px;padding:14px 20px;margin:14px 0;text-align:center}
+.slotcard[hidden]{display:none}
+.slotcard small{display:block;color:var(--mute)}
+.slotcard b{display:block;font:3.4rem/1.1 Anton,Impact,sans-serif;color:var(--sun)}
+.hero{position:relative;overflow:hidden;padding:56px 0 72px;background:radial-gradient(800px 420px at 90% -10%,color-mix(in srgb,var(--fire) 32%,transparent),transparent 70%),radial-gradient(500px 300px at 0% 110%,color-mix(in srgb,var(--sun) 14%,transparent),transparent 70%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 26px,color-mix(in srgb,var(--fire) 9%,transparent) 26px 28px)}
+.hero>*{position:relative;z-index:1}
+.pill{display:inline-block;border:1px solid var(--fire);color:var(--sun);border-radius:99px;padding:4px 16px;font-weight:700;margin-bottom:18px}
+.hero h1{text-transform:uppercase;line-height:.95;text-shadow:5px 5px 0 color-mix(in srgb,var(--fire) 35%,transparent)}
+.hero h1 span{color:var(--sun)}
+.cd div{border-top:3px solid var(--fire);box-shadow:0 8px 24px color-mix(in srgb,var(--fire) 18%,transparent)}
+.btn{border-radius:3px;box-shadow:0 5px 0 color-mix(in srgb,var(--fire) 55%,#000);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px);filter:none}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--fire) 55%,#000)}
+h2::after{content:"";display:block;width:64px;height:5px;background:var(--fire);margin-top:10px}
+.facts{gap:12px;border:0}
+.facts div{background:var(--surf);border:0;border-left:4px solid var(--fire);margin:0;border-radius:2px}
+.facts strong{color:var(--sun);display:block}
+.prize div:first-child{background:linear-gradient(135deg,var(--fire),var(--sun));color:var(--on-fire);border-left:0;font-weight:700;font-size:1.15rem}
+.prize div:first-child b{color:var(--on-fire);font-size:3.6rem}
+.prize div{border-radius:2px}
+thead th{background:var(--surf);color:var(--sun)}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--surf) 60%,transparent)}
+#lb tr:nth-child(-n+3) td:first-child{color:var(--sun);font-weight:700}
+input:focus,select:focus{border-color:var(--fire);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--fire) 35%,transparent)}
+.bar{height:10px;background:var(--surf);border:1px solid var(--line);border-radius:99px;max-width:640px;margin-bottom:22px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--fire),var(--sun));transition:width .5s}
+:root{--cy:#2ee6d6;--pu:#a66bff;--pk:#ff4f8b;--gr:#5ee08a}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--cy:#0e8f87;--pu:#7a3bd1;--pk:#c4235f;--gr:#17803d}}
+:root[data-theme="dark"]{--cy:#2ee6d6;--pu:#a66bff;--pk:#ff4f8b;--gr:#5ee08a}
+body{background:radial-gradient(620px 420px at 0% 35%,color-mix(in srgb,var(--pu) 16%,transparent),transparent 70%),radial-gradient(620px 420px at 100% 70%,color-mix(in srgb,var(--cy) 13%,transparent),transparent 70%),var(--bg);background-repeat:no-repeat;background-attachment:fixed}
+.hero h1{background:linear-gradient(100deg,var(--fire) 10%,var(--sun) 50%,var(--pk) 95%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(4px 4px 0 color-mix(in srgb,var(--pu) 45%,transparent))}
+.hero h1 span{color:transparent}
+.pill{border-color:var(--cy);color:var(--cy)}
+.cd div:nth-child(2){border-top-color:var(--sun)}.cd div:nth-child(3){border-top-color:var(--cy)}.cd div:nth-child(4){border-top-color:var(--pk)}
+.cd div:nth-child(1) b{color:var(--fire)}.cd div:nth-child(3) b{color:var(--cy)}.cd div:nth-child(4) b{color:var(--pk)}
+.btn{background:linear-gradient(135deg,var(--fire),var(--pk));box-shadow:0 5px 0 color-mix(in srgb,var(--pk) 55%,#000)}
+.btn:active{box-shadow:0 1px 0 color-mix(in srgb,var(--pk) 55%,#000)}
+h2::after{width:84px;background:linear-gradient(90deg,var(--fire),var(--sun),var(--pk),var(--pu))}
+.facts div:nth-child(1){border-left-color:var(--fire)}.facts div:nth-child(2){border-left-color:var(--sun)}.facts div:nth-child(3){border-left-color:var(--cy)}.facts div:nth-child(4){border-left-color:var(--pu)}.facts div:nth-child(5){border-left-color:var(--pk)}.facts div:nth-child(6){border-left-color:var(--gr)}.facts div:nth-child(7){border-left-color:var(--cy)}
+.facts div:nth-child(3) strong{color:var(--cy)}.facts div:nth-child(4) strong{color:var(--pu)}.facts div:nth-child(5) strong{color:var(--pk)}.facts div:nth-child(6) strong{color:var(--gr)}
+.prize div:nth-child(2){border-left-color:var(--cy)}.prize div:nth-child(2) b{color:var(--cy)}
+.prize div:nth-child(3){border-left-color:var(--pk)}.prize div:nth-child(3) b{color:var(--pk)}
+thead th{color:var(--cy)}
+#lb tr:nth-child(2) td:first-child{color:var(--cy)}#lb tr:nth-child(3) td:first-child{color:var(--pk)}
+.pay{border-color:var(--cy);box-shadow:0 0 28px color-mix(in srgb,var(--cy) 18%,transparent)}
+.pay strong{color:var(--cy)}
+.slotcard{border-color:var(--pk);box-shadow:0 0 28px color-mix(in srgb,var(--pk) 22%,transparent)}
+.bar i{background:linear-gradient(90deg,var(--fire),var(--pk),var(--pu))}
+.pill,.pay strong{font-weight:700}
+@media(prefers-reduced-motion:reduce){.btn,.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><b>BIHAR FIRE CUP</b><div><a href="#details">Details</a><a href="#prizes">Prize</a><a href="#rules">Rules</a><a href="#register">Register</a><a href="#board">Leaderboard</a></div></nav>
+
+<header class="hero">
+<div class="pill">Sirf 12 squads. Ek poora lobby.</div>
+<h1>Bihar <span>Fire</span> Cup</h1>
+<p>Free Fire Squad Tournament. 12 squads, 4 matches, ek champion. Apni squad banao aur Bermuda mein utro.</p>
+<div class="cd" aria-live="off" id="cd"><div><b id="d">00</b><small>din</small></div><div><b id="h">00</b><small>ghante</small></div><div><b id="m">00</b><small>minute</small></div><div><b id="s">00</b><small>second</small></div></div>
+<a class="btn" href="#register">Team register karo</a>
+</header>
+
+<section id="details">
+<h2>Tournament details</h2>
+<div class="facts">
+<div><small>Mode</small><strong>Squad (4 players)</strong></div>
+<div><small>Start</small><strong>Roz 9:00 PM IST</strong></div>
+<div><small>IDP time</small><strong>Roz 8:50 PM</strong></div>
+<div><small>Teams</small><strong>12 slots (48 players)</strong></div>
+<div><small>Matches</small><strong>4 Battle Royale</strong></div>
+<div><small>Map</small><strong>Bermuda, Purgatory, Kalahari, Nexterra</strong></div>
+<div><small>Entry fee</small><strong>₹20 per team</strong></div>
+</div>
+</section>
+
+<section id="prizes">
+<h2>Prize pool</h2>
+<div class="prize">
+<div><b>₹80</b>Champion squad</div>
+<div><b>₹60</b>Runner-up</div>
+<div><b>₹40</b>Third place</div>
+</div>
+<p style="color:var(--mute)">Total prize pool: ₹180.</p>
+</section>
+
+<section id="schedule">
+<h2>Schedule</h2>
+<div class="tw"><table>
+<tr><th>Match</th><th>Map</th></tr>
+<tr><td>Match 1</td><td>Bermuda</td></tr>
+<tr><td>Match 2</td><td>Purgatory</td></tr>
+<tr><td>Match 3</td><td>Kalahari</td></tr>
+<tr><td>Match 4</td><td>Nexterra</td></tr>
+</table></div>
+<p style="color:var(--mute)">Points: Booyah/Rank 1 = 12, Rank 2 = 9, Rank 3 = 8, Rank 4 = 7 ... + 1 point per kill.</p>
+</section>
+
+<section id="rules">
+<h2>Rules</h2>
+<ol class="rules">
+<li>Har team mein 4 players, aur 1 substitute allowed hai.</li>
+<li>Hack, emulator-macro ya teaming milne par team turant disqualify hogi.</li>
+<li>Room ID aur password (IDP) roz raat 8:50 PM par WhatsApp par milega.</li>
+<li>Late aane wali team ko us match mein entry nahi milegi.</li>
+<li>Organizer ka faisla final hoga.</li>
+</ol>
+</section>
+
+<section id="register">
+<h2>Team register karo</h2>
+<p id="slots" style="color:var(--sun);font-weight:700;margin:0 0 8px">12 slots khali hain</p>
+<div class="bar"><i id="fill"></i></div>
+<div class="pay"><strong>Step 1: ₹20 entry fee QR scan karke bhejo</strong>
+<p><img src="qr.png" alt="PhonePe QR code, naam Shahil Kumar" width="300" height="300" style="display:block;width:min(100%,300px);height:auto;border-radius:6px"></p>
+<p>Naam: <b>SHAHIL KUMAR</b>. Kisi bhi UPI app se scan karo aur <b>₹20</b> bhejo.</p>
+<p style="color:var(--mute);margin-bottom:0">Payment ke baad neeche Transaction ID (UTR) daalo. Organizer check karke aapki entry confirm karega.</p></div>
+<strong style="display:block;margin-bottom:12px">Step 2: Team ki details bharo</strong>
+<div class="form">
+<label>Team name<input id="team" autocomplete="off"></label>
+<label>Leader ka naam<input id="igl" autocomplete="off"></label>
+<label>Leader ka Free Fire UID<input id="uid" inputmode="numeric" autocomplete="off"></label>
+<label>WhatsApp number<input id="wa" inputmode="tel" autocomplete="off"></label>
+<label class="full">Baaki 3 players ke naam aur UID<input id="mates" autocomplete="off"></label>
+<label class="full">Transaction ID (UTR, 12 digit)<input id="utr" inputmode="numeric" autocomplete="off"></label>
+<label class="full">Payment kis naam se kiya (UPI app mein jo naam dikhta hai)<input id="payer" autocomplete="off"></label>
+<p id="err" role="alert"></p>
+<div class="full"><button class="btn" id="go" type="button">Registration bhejo</button></div>
+</div>
+<div id="msg" hidden role="status">
+<strong>Details ready hain.</strong>
+<p>Neeche button se organizer ko WhatsApp par bhejo. Entry fee ka screenshot bhi saath mein attach karo.</p>
+<div id="slotcard" class="slotcard" hidden><small>Aapka slot</small><b id="sn"></b><span id="sname"></span></div>
+<p id="note"></p>
+<a class="btn" id="wal" target="_blank" rel="noopener" href="#">WhatsApp par bhejo</a>
+</div>
+</section>
+
+<section id="lookup">
+<h2>Apna slot dekho</h2>
+<div class="form">
+<label class="full">Leader ka Free Fire UID<input id="luid" inputmode="numeric" autocomplete="off"></label>
+<div class="full"><button class="btn" id="lgo" type="button">Slot dekho</button></div>
+</div>
+<div id="lres" class="slotcard" role="status" hidden style="max-width:640px"></div>
+</section>
+
+<section id="board">
+<h2>Live leaderboard</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>Team</th><th>Matches</th><th>Kills</th><th>Points</th></tr></thead><tbody id="lb"><tr><td colspan="5">Match shuru hone ke baad points yahan live dikhenge.</td></tr></tbody></table></div>
+</section>
+
+<section id="admin" hidden>
+<h2>Organizer panel</h2>
+<p><button class="btn" id="alout" type="button">Logout</button></p>
+<div class="form">
+<label>Room ID<input id="rid"></label>
+<label>Room password<input id="rpw"></label>
+</div>
+<div class="tw"><table><thead><tr><th>Slot, Team</th><th>WhatsApp</th><th>UTR</th><th>Payer ka naam</th><th>Paid</th><th>Room details</th><th>Action</th></tr></thead><tbody id="tl"></tbody></table></div>
+<div id="ed" class="pay" hidden>
+<strong>Team edit karo</strong>
+<div class="form" style="margin-top:12px">
+<label>Team name<input id="eteam"></label>
+<label>Leader ka naam<input id="eigl"></label>
+<label>WhatsApp number<input id="ewa" inputmode="tel"></label>
+<label>Transaction ID (UTR)<input id="eutr" inputmode="numeric"></label>
+<label class="full">Baaki 3 players ke naam aur UID<input id="emates"></label>
+<label class="full">Payment kis naam se kiya<input id="epayer"></label>
+<div class="full"><button class="btn" id="esave" type="button">Save karo</button> <button type="button" id="ecancel" style="font:inherit;padding:10px 16px;cursor:pointer">Cancel</button> <span id="emsg" role="alert" style="color:#e5484d"></span></div>
+</div></div>
+<h3 style="margin:28px 0 12px">Match result daalo</h3>
+<label style="display:inline-flex;flex-direction:column;gap:6px;font-weight:500;margin-bottom:14px">Match<select id="mn"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<div class="tw"><table><thead><tr><th>Team</th><th>Rank</th><th>Kills</th></tr></thead><tbody id="rt"></tbody></table></div>
+<p><button class="btn" id="rs" type="button">Poora match save karo</button> <span id="rsn" role="status"></span></p>
+<h3 style="margin:36px 0 12px">Naya tournament shuru karo</h3>
+<p style="color:var(--mute);max-width:56ch">Isse saari teams aur results hat jayenge. Pehle data.json ka backup le lo. Confirm ke liye RESET likho.</p>
+<div class="form"><label>Confirm<input id="rconf" placeholder="RESET" autocomplete="off"></label><div class="full"><button class="btn" id="rreset" type="button">Sab reset karo</button> <span id="rrn" role="status"></span></div></div>
+</section>
+
+<section id="alogin" hidden>
+<h2>Organizer login</h2>
+<div class="form">
+<label class="full">Password<input id="apw" type="password" autocomplete="current-password"></label>
+<p id="aerr" class="full" role="alert" style="color:#e5484d;margin:0"></p>
+<div class="full"><button class="btn" id="alog" type="button">Login</button></div>
+</div>
+</section>
+
+<footer>Bihar Fire Cup. Ye ek fan-made tournament hai aur Garena Free Fire se affiliated nahi hai. <a href="#" id="alink">Organizer login</a></footer>
+</div>
+
+<script>
+(function(){
+var MAX=12,ORGANIZER='919999999999'; /* yahan apna WhatsApp number daalo, 91 ke saath */
+var PTS=[0,12,9,8,7,6,5,4,3,2,1];
+function $(i){return document.getElementById(i)}
+function v(i){return $(i).value.trim()}
+function p(n){return String(n).padStart(2,'0')}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+/* Countdown: roz raat 9 baje (IST) tak */
+function nextT(){var n=Date.now(),d=new Date(n+19800000);d.setUTCHours(21,0,0,0);var t=d.getTime()-19800000;if(t<=n)t+=86400000;return t}
+function tick(){var s=Math.floor(Math.max(0,nextT()-Date.now())/1000);
+$('d').textContent=p(Math.floor(s/86400));$('h').textContent=p(Math.floor(s%86400/3600));
+$('m').textContent=p(Math.floor(s%3600/60));$('s').textContent=p(s%60)}
+tick();setInterval(tick,1000);
+
+/* Server se baat */
+function api(url,opt){return fetch(url,opt).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw j;return j})})}
+function post(url,data,tok){var h={'Content-Type':'application/json'};if(tok)h['x-token']=tok;return api(url,{method:'POST',headers:h,body:JSON.stringify(data)})}
+
+/* Slots */
+function loadStatus(){api('/api/status').then(function(s){
+var left=Math.max(0,s.max-s.count);
+$('slots').textContent=left?left+' / '+s.max+' slots bachi hain':'Saare '+s.max+' slots full ho gaye';
+$('fill').style.width=Math.min(100,s.count/s.max*100)+'%'}).catch(function(){})}
+
+/* Leaderboard */
+function renderBoard(rows){
+var by={};rows.forEach(function(r){var b=by[r.slot]||(by[r.slot]={team:r.team,pts:0,kills:0,m:0});b.pts+=(PTS[r.rank]||0)+r.kills;b.kills+=r.kills;b.m++});
+var l=Object.keys(by).map(function(k){return by[k]}).sort(function(a,b){return b.pts-a.pts||b.kills-a.kills});
+$('lb').innerHTML=!l.length?'<tr><td colspan="5">Match shuru hone ke baad points yahan live dikhenge.</td></tr>':l.map(function(b,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(b.team)+'</td><td>'+b.m+'</td><td>'+b.kills+'</td><td>'+b.pts+'</td></tr>'}).join('');
+}
+function loadBoard(){api('/api/results').then(renderBoard).catch(function(){})}
+
+/* Registration */
+var ids=['team','igl','uid','wa','mates','utr','payer'];
+$('go').addEventListener('click',function(){
+var bad=null,err=$('err');
+ids.forEach(function(i){var e=$(i),ok=e.value.trim().length>0;e.setAttribute('aria-invalid',!ok);if(!ok&&!bad)bad=e});
+var uid=v('uid'),wa=v('wa').replace(/\D/g,'');
+if(bad){err.textContent='Sabhi fields bharna zaroori hai.';bad.focus();return}
+if(!/^\d{8,12}$/.test(uid)){err.textContent='UID sirf numbers mein hona chahiye (8 se 12 digits).';$('uid').setAttribute('aria-invalid','true');return}
+if(wa.length<10){err.textContent='Sahi WhatsApp number daalo.';$('wa').setAttribute('aria-invalid','true');return}
+if(!/^\d{12}$/.test(v('utr'))){err.textContent='UTR 12 digit ka number hota hai. Payment app mein Transaction ID dekho.';$('utr').setAttribute('aria-invalid','true');return}
+err.textContent='';
+var rec={team:v('team'),igl:v('igl'),uid:uid,wa:wa,mates:v('mates'),utr:v('utr'),payer:v('payer')};
+$('go').disabled=true;
+post('/api/register',rec).then(function(r){
+$('sn').textContent='#'+r.slot;$('sname').textContent=r.team+'. Is screen ka screenshot le lo.';$('slotcard').hidden=false;
+$('note').textContent='Registration save ho gaya. Payment verify hote hi room details WhatsApp par milegi.';
+var t='Bihar Fire Cup registration\nSlot: #'+r.slot+'\nTeam: '+rec.team+'\nLeader: '+rec.igl+' (UID '+uid+')\nWhatsApp: '+wa+'\nPlayers: '+rec.mates+'\nUTR: '+rec.utr+'\nPayment kisne kiya: '+rec.payer;
+$('wal').href='https://wa.me/'+ORGANIZER+'?text='+encodeURIComponent(t);
+$('msg').hidden=false;$('msg').scrollIntoView({block:'nearest'});loadStatus();
+}).catch(function(e){err.textContent=(e&&e.error)||'Registration nahi ho paya. Dobara try karo.'}).then(function(){$('go').disabled=false});
+});
+
+/* Slot lookup */
+function put(o,a,b,c){o.textContent='';[['small',a],['b',b],['span',c]].forEach(function(x){var e=document.createElement(x[0]);e.textContent=x[1];o.appendChild(e)})}
+$('lgo').addEventListener('click',function(){
+var out=$('lres'),u=v('luid');out.hidden=false;out.textContent='';
+if(!/^\d{8,12}$/.test(u)){out.textContent='Sahi UID daalo (sirf numbers).';return}
+api('/api/lookup?uid='+encodeURIComponent(u)).then(function(r){
+put(out,'Aapka slot','#'+r.slot,r.team+'. '+(r.paid?'Payment verify ho gaya.':'Payment verify hona baaki hai.'))
+}).catch(function(e){out.textContent=(e&&e.error)||'Abhi slot nahi mil paya. Thodi der baad try karo.'})});
+
+/* Organizer login aur panel */
+var TOK='',teams=[],resMap={};
+try{TOK=sessionStorage.getItem('tok')||''}catch(e){}
+function adminGet(u){return api(u,{headers:{'x-token':TOK}})}
+function closeAdmin(){TOK='';try{sessionStorage.removeItem('tok')}catch(e){}$('admin').hidden=true}
+$('alink').addEventListener('click',function(e){e.preventDefault();$('alogin').hidden=false;$('apw').focus()});
+$('alog').addEventListener('click',function(){
+post('/api/admin/login',{password:$('apw').value}).then(function(r){
+TOK=r.token;try{sessionStorage.setItem('tok',TOK)}catch(e){}
+$('aerr').textContent='';$('apw').value='';$('alogin').hidden=true;openAdmin();
+}).catch(function(e){$('aerr').textContent=(e&&e.error)||'Login nahi hua.'})});
+$('alout').addEventListener('click',function(){post('/api/admin/logout',{},TOK).catch(function(){});closeAdmin()});
+function openAdmin(){$('admin').hidden=false;loadAdmin();$('admin').scrollIntoView()}
+function loadAdmin(){adminGet('/api/admin/data').then(function(d){
+teams=d.teams;resMap={};d.results.forEach(function(r){resMap[r.uid+'_m'+r.match]=r});draw();drawRt()
+}).catch(closeAdmin)}
+function draw(){
+var rid=$('rid').value,rpw=$('rpw').value;
+$('tl').innerHTML=teams.map(function(t,i){
+var n=t.wa.length==10?'91'+t.wa:t.wa;
+var msg='Bihar Fire Cup: '+t.team+', aapka room ID '+rid+' aur password '+rpw+'. Match 10 minute mein shuru hoga.';
+return '<tr><td>#'+(i+1)+' '+esc(t.team)+'</td><td>'+esc(t.wa)+'</td><td>'+esc(t.utr||'-')+'</td><td>'+esc(t.payer||'-')+'</td><td><input type="checkbox" data-u="'+esc(t.uid)+'" '+(t.paid?'checked':'')+' aria-label="Paid"></td><td><a href="https://wa.me/'+esc(n)+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Room bhejo</a></td><td><button type="button" data-e="'+esc(t.uid)+'">Edit</button> <button type="button" data-x="'+esc(t.uid)+'">Delete</button></td></tr>'}).join('')}
+function drawRt(){var m=+$('mn').value;
+$('rt').innerHTML=teams.map(function(t){var r=resMap[t.uid+'_m'+m]||{};
+return '<tr><td>'+esc(t.team)+'</td><td><input type="number" min="1" max="12" class="rk" data-u="'+esc(t.uid)+'" value="'+(r.rank||'')+'" aria-label="Rank"></td><td><input type="number" min="0" class="kl" data-u="'+esc(t.uid)+'" value="'+(r.kills==null?'':r.kills)+'" aria-label="Kills"></td></tr>'}).join('')}
+['rid','rpw'].forEach(function(i){$(i).addEventListener('input',draw)});
+$('mn').addEventListener('change',drawRt);
+$('tl').addEventListener('change',function(e){var u=e.target.getAttribute('data-u');if(u)post('/api/admin/paid',{uid:u,paid:e.target.checked},TOK).catch(function(){e.target.checked=!e.target.checked})});
+var editUid='';
+$('tl').addEventListener('click',function(e){
+var b=e.target.closest('button');if(!b)return;
+var u=b.getAttribute('data-e')||b.getAttribute('data-x');
+var t=teams.filter(function(x){return x.uid===u})[0];if(!t)return;
+if(b.hasAttribute('data-x')){
+if(!confirm(t.team+' ko delete karna hai? Uske saare results bhi hat jayenge aur baaki teams ke slot number badal sakte hain.'))return;
+post('/api/admin/team/delete',{uid:u},TOK).then(function(){loadAdmin();loadBoard();loadStatus()}).catch(function(er){alert((er&&er.error)||'Delete nahi hua.')});
+return}
+editUid=u;$('eteam').value=t.team;$('eigl').value=t.igl;$('ewa').value=t.wa;$('eutr').value=t.utr||'';$('emates').value=t.mates;$('epayer').value=t.payer||'';
+$('emsg').textContent='';$('ed').hidden=false;$('ed').scrollIntoView({block:'nearest'});$('eteam').focus()});
+$('ecancel').addEventListener('click',function(){$('ed').hidden=true});
+$('esave').addEventListener('click',function(){
+post('/api/admin/team/edit',{uid:editUid,team:$('eteam').value,igl:$('eigl').value,wa:$('ewa').value,utr:$('eutr').value,mates:$('emates').value,payer:$('epayer').value},TOK)
+.then(function(){$('ed').hidden=true;loadAdmin();loadBoard()}).catch(function(er){$('emsg').textContent=(er&&er.error)||'Save nahi hua.'})});
+$('rreset').addEventListener('click',function(){
+var n=$('rrn');
+if(v('rconf')!=='RESET'){n.textContent='Confirm ke liye RESET likho.';return}
+post('/api/admin/reset',{confirm:'RESET'},TOK).then(function(){$('rconf').value='';n.textContent='Sab reset ho gaya.';loadAdmin();loadBoard();loadStatus();$('slotcard').hidden=true}).catch(function(er){n.textContent=(er&&er.error)||'Reset nahi hua.'})});
+$('rs').addEventListener('click',function(){
+var m=+$('mn').value,n=$('rsn'),rows=[];
+teams.forEach(function(t){
+var rk=$('rt').querySelector('.rk[data-u="'+t.uid+'"]'),kl=$('rt').querySelector('.kl[data-u="'+t.uid+'"]');
+if(rk&&rk.value)rows.push({uid:t.uid,rank:+rk.value,kills:+(kl.value||0)})});
+post('/api/admin/results',{match:m,rows:rows},TOK).then(function(){n.textContent='Match '+m+' ka result save ho gaya.';loadAdmin();loadBoard()}).catch(function(e){n.textContent=(e&&e.error)||'Save nahi hua.'})});
+
+loadStatus();loadBoard();setInterval(function(){loadStatus();loadBoard()},15000);
+if(TOK)openAdmin();
+})();
+</script>
+</body>
+</html>

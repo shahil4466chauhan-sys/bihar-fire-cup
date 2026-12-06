@@ -1,0 +1,8 @@
+{
+  "name": "bihar-fire-cup",
+  "version": "1.0.0",
+  "description": "Free Fire tournament website with registration, slots, leaderboard and organizer panel",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "license": "MIT"
+}
