@@ -185,7 +185,7 @@ http.createServer(async (req, res) => {
   } catch (e) {
     send(res, 400, { error: 'Request sahi nahi hai.' });
   }
-}).listen(PORT, () => {
+}).listen(PORT, '0.0.0.0', () => {
   console.log('Bihar Fire Cup chal raha hai: http://localhost:' + PORT);
   if (ADMIN_PASSWORD === 'admin123') console.log('Dhyan do: ADMIN_PASSWORD abhi default (admin123) hai. Isse badal do.');
 });
